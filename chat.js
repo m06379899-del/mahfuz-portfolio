@@ -129,7 +129,7 @@ function addRow(role, html) {
 
 function addWelcome() {
   const lang = (navigator.language || '').toLowerCase().startsWith('bn') ? 'bn' : 'en';
-  addRow('assistant', `<p>${lang === 'bn' ? WELCOME_BN : WELCOME_EN}</p>`);
+  addRow('assistant', md(lang === 'bn' ? WELCOME_BN : WELCOME_EN));   /* render the **bold** through the same mini-markdown as replies, so no raw asterisks show */
 }
 
 function showSuggestions(show) {

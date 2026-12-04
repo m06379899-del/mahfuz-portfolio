@@ -380,6 +380,18 @@ if (!touch && !reduce) {
 /* ---------- Effect 3: 3D "Let's Connect" goo button ---------- */
 const goo = $('#goo');
 $('#goo-label').textContent = C.goo; $('#goo-link').href = mail;
+/* hide the floating pill while the contact section or footer is on screen,
+   so it never covers the form, socials or footer text it points to */
+(function () {
+  var contact = document.getElementById('contact'), foot = document.querySelector('.foot'), seen = {};
+  if (!('IntersectionObserver' in window) || (!contact && !foot)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { seen[en.target === contact ? 'c' : 'f'] = en.isIntersecting; });
+    goo.classList.toggle('goo-hidden', !!(seen.c || seen.f));
+  }, { threshold: 0 });
+  if (contact) obs.observe(contact);
+  if (foot) obs.observe(foot);
+})();
 function loadGoo() {
   const f = h('iframe'); f.id = 'goo-frame'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
   f.src = 'collab/venom.html?label=' + encodeURIComponent(C.goo);
